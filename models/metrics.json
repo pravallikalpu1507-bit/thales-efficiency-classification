@@ -1,0 +1,235 @@
+{
+  "rows": 100000,
+  "machines": 50,
+  "start": "2025-01-01 00:00:00",
+  "end": "2025-03-10 10:39:00",
+  "train_end": "2025-02-25 13:19:00",
+  "test_start": "2025-02-25 13:20:00",
+  "label_share": {
+    "Low": 0.7782,
+    "Medium": 0.1919,
+    "High": 0.0299
+  },
+  "production_model": "Random Forest",
+  "models": {
+    "Logistic Regression": {
+      "accuracy": 0.88155,
+      "macro_f1": 0.8195389622655865,
+      "f1_per_class": {
+        "Low": 0.9302451029972018,
+        "Medium": 0.7330102558323003,
+        "High": 0.7953615279672579
+      },
+      "stability_std": 0.00293507154312985,
+      "train_seconds": 0.9,
+      "interpretability": "High - one weight per feature",
+      "confusion": [
+        [
+          13796,
+          1803,
+          0
+        ],
+        [
+          266,
+          3252,
+          273
+        ],
+        [
+          0,
+          27,
+          583
+        ]
+      ]
+    },
+    "Random Forest": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "f1_per_class": {
+        "Low": 1.0,
+        "Medium": 1.0,
+        "High": 1.0
+      },
+      "stability_std": 0.0,
+      "train_seconds": 9.2,
+      "interpretability": "Medium - importance + SHAP",
+      "confusion": [
+        [
+          15599,
+          0,
+          0
+        ],
+        [
+          0,
+          3791,
+          0
+        ],
+        [
+          0,
+          0,
+          610
+        ]
+      ]
+    },
+    "XGBoost": {
+      "accuracy": 0.9972,
+      "macro_f1": 0.9964216927193345,
+      "f1_per_class": {
+        "Low": 0.998267787258613,
+        "Medium": 0.9926393270241851,
+        "High": 0.9983579638752053
+      },
+      "stability_std": 0.0014206760491601402,
+      "train_seconds": 2.7,
+      "interpretability": "Medium - importance + exact SHAP",
+      "confusion": [
+        [
+          15560,
+          39,
+          0
+        ],
+        [
+          15,
+          3776,
+          0
+        ],
+        [
+          0,
+          2,
+          608
+        ]
+      ]
+    }
+  },
+  "ablation": {
+    "Network only": {
+      "accuracy": 0.37335,
+      "macro_f1": 0.2701893246052372,
+      "n_features": 3
+    },
+    "Sensors only": {
+      "accuracy": 0.45175,
+      "macro_f1": 0.30017163721077766,
+      "n_features": 6
+    },
+    "Production & errors only": {
+      "accuracy": 0.99745,
+      "macro_f1": 0.9966948104623251,
+      "n_features": 5
+    },
+    "Everything": {
+      "accuracy": 0.9972,
+      "macro_f1": 0.9964216927193345,
+      "n_features": 17
+    },
+    "Everything except network": {
+      "accuracy": 0.9975,
+      "macro_f1": 0.9967481868113123,
+      "n_features": 14
+    }
+  },
+  "simple_rule": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "text": [
+      "LOW    if Error_Rate > 5%  OR  Production_Speed <= 200 units/hr",
+      "HIGH   if Error_Rate <= 2%  AND Production_Speed > 400 units/hr",
+      "MEDIUM otherwise"
+    ]
+  },
+  "importance": {
+    "Error_Rate_%": 0.36074,
+    "Error_to_Output": 0.29551,
+    "Production_Speed_units_per_hr": 0.28172,
+    "Energy_Efficiency": 0.05105,
+    "Power_Consumption_kW": 0.00632,
+    "Vib_Stability": 0.00056,
+    "Temp_Stability": 0.00055,
+    "Vibration_Hz": 0.00053,
+    "Predictive_Maintenance_Score": 0.00052,
+    "Network_Latency_ms": 0.00051,
+    "Quality_Control_Defect_Rate_%": 0.0005,
+    "Packet_Loss_%": 0.00047,
+    "Network_Reliability": 0.00047,
+    "Temperature_C": 0.00047,
+    "Mode_Idle": 4e-05,
+    "Mode_Active": 3e-05,
+    "Mode_Maintenance": 2e-05
+  },
+  "ranges": {
+    "Temperature_C": {
+      "min": 30.0,
+      "max": 89.999,
+      "median": 60.033500000000004
+    },
+    "Vibration_Hz": {
+      "min": 0.1,
+      "max": 5.0,
+      "median": 2.549
+    },
+    "Power_Consumption_kW": {
+      "min": 1.5,
+      "max": 10.0,
+      "median": 5.755
+    },
+    "Network_Latency_ms": {
+      "min": 1.0,
+      "max": 50.0,
+      "median": 25.536
+    },
+    "Packet_Loss_%": {
+      "min": 0.0,
+      "max": 5.0,
+      "median": 2.488
+    },
+    "Quality_Control_Defect_Rate_%": {
+      "min": 0.0,
+      "max": 10.0,
+      "median": 5.0035
+    },
+    "Production_Speed_units_per_hr": {
+      "min": 50.0,
+      "max": 499.997,
+      "median": 276.649
+    },
+    "Predictive_Maintenance_Score": {
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.499
+    },
+    "Error_Rate_%": {
+      "min": 0.0,
+      "max": 15.0,
+      "median": 7.504
+    },
+    "Error_to_Output": {
+      "min": 0.0,
+      "max": 29.8963110667996,
+      "median": 2.720490518522877
+    },
+    "Energy_Efficiency": {
+      "min": 5.06455164131305,
+      "max": 332.5532623169108,
+      "median": 48.042753985844
+    },
+    "Network_Reliability": {
+      "min": 0.14500000000001023,
+      "max": 98.946,
+      "median": 49.504999999999995
+    },
+    "Temp_Stability": {
+      "min": 0.0,
+      "max": 31.151781286147955,
+      "median": 17.00212339652784
+    },
+    "Vib_Stability": {
+      "min": 0.0,
+      "max": 2.6580143904802322,
+      "median": 1.389264931537397
+    }
+  },
+  "confidence": {
+    "mean": 0.9964438640644603,
+    "share_below_90": 0.0024,
+    "share_below_70": 0.0001
+  }
+}
