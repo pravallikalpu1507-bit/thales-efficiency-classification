@@ -22,7 +22,10 @@ CSS = """
 [data-testid="stIconMaterial"],.material-symbols-rounded,.material-icons{font-family:'Material Symbols Rounded','Material Icons'!important;}
 .stApp{background:var(--bg);}
 header[data-testid="stHeader"]{background:transparent;}
-[data-testid="stToolbar"],[data-testid="stDeployButton"],.stDeployButton{display:none!important;}
+[data-testid="stAppDeployButton"],[data-testid="stMainMenu"],[data-testid="stToolbarActions"]{display:none!important;}
+[data-testid="stExpandSidebarButton"],[data-testid="stSidebarCollapseButton"] button{color:#E4DFCB!important;}
+[data-testid="stExpandSidebarButton"] span,[data-testid="stSidebarCollapseButton"] span{color:#E4DFCB!important;}
+[data-testid="stExpandSidebarButton"]{background:#1E1F1A!important;border:1px solid #2B2C26!important;border-radius:4px!important;}
 #MainMenu,footer{visibility:hidden;}
 .block-container{padding-top:1.4rem;padding-bottom:3rem;max-width:1500px;}
 h1,h2,h3,h4{font-family:'Barlow Condensed',sans-serif!important;letter-spacing:.03em;text-transform:uppercase;font-weight:600!important;}
